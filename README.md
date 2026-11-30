@@ -7,3 +7,4 @@ Repositorio de actividades y evidencias académicas.
 | [Práctica 02](Practica02/README.md) | Arquitectura de una plataforma móvil                           |     24 | Finalizada |
 | [Práctica 03](Practica03/README.md) | Business Model Canvas de WhatsApp con Archify                  |     10 | Pendiente  |
 | [Práctica 06](Practica06/README.md) | Secuencia de pantallas de WhatsApp: sketches y mapa de Archify |     20 | Finalizada |
+| [Congreso NEXT 2026](CongresoNEXT26/README.md) | Línea de tiempo interactiva y boleto del 2.º Congreso NEXT UTXJ 2026 |      — | Publicada  |
