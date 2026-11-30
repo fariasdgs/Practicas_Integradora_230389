@@ -162,6 +162,12 @@ li h3{margin:0 0 10px;font-size:1.08rem;line-height:1.35;font-weight:700}
   filter:contrast(1.35) saturate(1.25) brightness(.93)} /* las capturas de origen salen desvanecidas */
 .av.ini{display:grid;place-items:center;font-weight:800;font-size:1.3rem;background:var(--glass);filter:none;color:var(--c)}
 .desc{margin:0 0 12px;font-size:.92rem;opacity:.85}
+.refl{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.refl summary{cursor:pointer;font-size:.85rem;font-weight:800;color:var(--brand);list-style:none}
+.refl summary::-webkit-details-marker{display:none}
+.refl summary::before{content:"▸ ";transition:.2s}.refl[open] summary::before{content:"▾ "}
+.rf{margin-top:10px}.rf b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.rf p{margin:2px 0 0;font-size:.9rem}.nota{margin:10px 0 0;font-size:.82rem;color:var(--muted);font-style:italic}
 .empty{text-align:center;color:var(--muted);padding:60px 0}
 footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:40px}
 
@@ -302,6 +308,110 @@ const DESC={
  "Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA": "Charla sobre cómo los asistentes de IA que ayudan a programar pueden usarse en la educación.",
  "¿De qué escuela vienes?": "Charla en la cancha techada con enfoque en la escuela de procedencia de los alumnos y su camino académico, según el título."
 };
+// reflexión personal por evento (clave = tema): c conclusión, i interés, r reto
+const REFL={
+ "Innovación digital con IA responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa": {
+  "c": "Un modelo puede discriminar sin que nadie lo quiera si los datos con los que se entrena ya traen sesgos. Hay que revisarlos y poder explicar cómo decide el sistema.",
+  "i": "Cómo detectar sesgos en un conjunto de datos antes de entrenar un modelo.",
+  "r": "En mi próximo proyecto con datos, revisar quién queda fuera de ellos y dejarlo escrito en la documentación."
+ },
+ "No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás": {
+  "c": "Las herramientas de IA no reemplazan a quien sabe usarlas bien. Lo que cambia es qué tareas se hacen a mano.",
+  "i": "Trabajar con modelos de lenguaje y agentes dentro de mi forma de programar.",
+  "r": "Usar IA en mis prácticas, pero poder explicar cada línea que entrego. Si no la entiendo, no la uso."
+ },
+ "Hackeando Mentes: La ingeniería Social y su impacto en México": {
+  "c": "Muchos ataques no rompen el sistema, engañan a la persona. La mejor contraseña no sirve si alguien la entrega por un mensaje convincente.",
+  "i": "Seguridad informática y casos reales de fraude por engaño.",
+  "r": "Dudar antes de dar clic o responder un mensaje urgente, y activar la verificación en dos pasos en todas mis cuentas."
+ },
+ "Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable": {
+  "c": "Preguntar directo a alguien que pasó por una gran empresa y luego emprendió ayuda a ver que el camino no es una línea recta.",
+  "i": "Emprender en tecnología y cómo es trabajar en una empresa grande.",
+  "r": "Preparar preguntas concretas antes de la próxima charla o contacto con alguien de la industria."
+ },
+ "IA en entornos de desarrollo reales": {
+  "c": "Programar con IA en un proyecto real es distinto a un ejemplo de clase: hay código existente, equipos y reglas que respetar.",
+  "i": "Cómo se integra la IA al flujo de trabajo de un equipo de desarrollo.",
+  "r": "Usar IA en mi proyecto integrador y revisar lo que genere igual que revisaría el código de un compañero."
+ },
+ "Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration": {
+  "c": "La IA no es solo texto en una pantalla. Un robot puede combinar lenguaje, visión y ejemplos para moverse.",
+  "i": "Robótica y modelos que mezclan distintos tipos de datos.",
+  "r": "Entender lo básico de cómo se entrena un robot con demostraciones antes de la próxima oportunidad de ver el tema."
+ },
+ "Análisis de datos para la toma de decisiones estratégicas": {
+  "c": "Los datos solo sirven si terminan en una decisión. Antes de analizar hay que saber qué pregunta se quiere responder.",
+  "i": "Análisis y visualización de datos para decidir.",
+  "r": "Practicar con un conjunto de datos real, empezando por escribir la pregunta que quiero responder."
+ },
+ "Qué nadie robe tu sonrisa": {
+  "c": "Cuidar el ánimo y la actitud también cuenta en la carrera, no solo lo técnico.",
+  "i": "Bienestar personal y manejo del estrés durante la carrera.",
+  "r": "Poner horarios de descanso en mi semana, sobre todo en semanas de entregas."
+ },
+ "Error 500: tic, tac, $$": {
+  "c": "Un error en producción cuesta tiempo y dinero, y se resuelve con método: leer el registro, reproducirlo y corregirlo, no a ciegas.",
+  "i": "Cómo se depuran y se previenen errores en servidores.",
+  "r": "Agregar registros (logs) y manejo de errores a mis proyectos web desde el principio."
+ },
+ "Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales": {
+  "c": "La IA también sirve para estudiar el movimiento del cuerpo, con usos en salud y rehabilitación.",
+  "i": "IA aplicada a la salud y a los entornos virtuales.",
+  "r": "Buscar un proyecto donde mis habilidades de programación sirvan en el área de salud."
+ },
+ "EL FRENÓN": {
+  "c": "La disciplina y la constancia pesan tanto como el talento, en el deporte y en los estudios.",
+  "i": "Cómo se mantiene la constancia a largo plazo.",
+  "r": "Mantener un hábito diario, aunque sea pequeño, durante todo el semestre."
+ },
+ "De las Palabras a la Inteligencia Artificial: PLN en Español": {
+  "i": "Cómo funciona el procesamiento de lenguaje natural en español.",
+  "r": "Buscar material del tema y probar una librería de PLN con textos en español."
+ },
+ "Estado Actual de la Inteligencia Artificial": {
+  "i": "Un panorama general de dónde está hoy la IA.",
+  "r": "Leer un resumen del tema y anotar tres ideas que pueda usar en mis proyectos."
+ },
+ "Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial": {
+  "i": "Cómo cambia la seguridad informática con la IA.",
+  "r": "Revisar las buenas prácticas básicas de seguridad en mis proyectos."
+ },
+ "Machine Learning: aplicaciones en la salud": {
+  "i": "Para qué se usa el machine learning en medicina.",
+  "r": "Buscar un ejemplo real y tratar de reproducirlo a escala pequeña."
+ },
+ "La transición hacia el diagnóstico Médico Aumentado por IA": {
+  "i": "Cómo la IA puede apoyar a un médico sin sustituirlo.",
+  "r": "Leer sobre los límites y riesgos de usar IA en un diagnóstico."
+ },
+ "Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva": {
+  "i": "Cómo se usan datos y modelos para detectar problemas del sueño.",
+  "r": "Buscar qué tipo de datos se usan en este tipo de estudios."
+ },
+ "De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. I": {
+  "i": "Construir un modelo de predicción de principio a fin.",
+  "r": "Hacer un tutorial de Scikit-Learn por mi cuenta y entrenar mi primer modelo."
+ },
+ "De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. II": {
+  "i": "Evaluar y mejorar un modelo de machine learning.",
+  "r": "Terminar el tutorial y comparar al menos dos modelos con los mismos datos."
+ },
+ "IA- ¿tú sabes?": {
+  "i": "Aclarar qué sé y qué no sé de IA.",
+  "r": "Escribir una lista de dudas sobre IA y resolver al menos tres."
+ },
+ "Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA": {
+  "i": "Cómo se usan los asistentes de IA para aprender a programar.",
+  "r": "Usar un asistente de IA para estudiar, pidiéndole explicaciones y no solo respuestas."
+ },
+ "¿De qué escuela vienes?": {
+  "i": "Cómo la escuela de origen influye en el camino académico.",
+  "r": "Pensar qué me gustaría haber sabido antes de entrar a la carrera y compartirlo con quien apenas va a elegir."
+ }
+};
+const refl=e=>{const x=REFL[e.n];if(!x)return"";const bl=(t,v)=>v?`<div class="rf"><b>${t}</b><p>${v}</p></div>`:"";
+  return `<details class="refl"><summary>Mi reflexión</summary>${e.s==="ok"?bl("Conclusiones",x.c):'<p class="nota">No asistí a este evento. Esto es lo que quiero revisar del tema.</p>'}${bl("Intereses",x.i)}${bl("Reto personal",x.r)}</details>`};
 const $=id=>document.getElementById(id);
 const ST={ok:"✓ Asistí",no:"✕ No registrada"};
 const fmt=(d,o)=>new Date(d+"T12:00").toLocaleDateString("es-MX",o);
@@ -348,7 +458,7 @@ function render(){
   $("out").innerHTML=Object.entries(g).map(([d,es])=>`<section class="day">
     <div class="card dayhead"><span class="n">${fmt(d,{day:"numeric"})}</span><span class="t">${fmt(d,{weekday:"long"})}<small>${fmt(d,{month:"long",year:"numeric"})} · ${es.length} evento${es.length>1?"s":""}</small></span></div>
     <ol>${es.map(e=>`<li class="card ${e.s} ${i++%2?"r":"l"}"><div class="row"><span class="time">${e.h}</span><span class="pill ${e.t}">${e.t==="t"?"Taller":"Conferencia"}</span><span class="pill ${e.s}">${ST[e.s]}</span></div>
-      <div class="body">${av(e)}<div><h3>${e.n}</h3><p class="desc">${DESC[e.n]||""}</p><dl class="meta"><dt>Ponente</dt><dd>${e.p}</dd><dt>Lugar</dt><dd>${e.l}</dd></dl></div></div></li>`).join("")}</ol></section>`).join("");
+      <div class="body">${av(e)}<div><h3>${e.n}</h3><p class="desc">${DESC[e.n]||""}</p><dl class="meta"><dt>Ponente</dt><dd>${e.p}</dd><dt>Lugar</dt><dd>${e.l}</dd></dl>${refl(e)}</div></div></li>`).join("")}</ol></section>`).join("");
   document.querySelectorAll("li").forEach(li=>io.observe(li));
 }
 $("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
