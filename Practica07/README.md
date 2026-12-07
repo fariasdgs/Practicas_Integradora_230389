@@ -1,12 +1,12 @@
 # Práctica 07 · Flutter a Google Play Store
 
-Guía paso a paso para publicar una app de Flutter en Google Play y un mapa del proceso hecho con Archify.
+Infografía en 9 pasos y 3 fases para publicar una app de Flutter en Google Play, con un mapa del proceso hecho con Archify.
 
-[**Abrir el canvas en GitHub Pages →**](https://fariasdgs.github.io/Practicas_Integradora_230389/Practica07/) · [Mapa Archify](https://fariasdgs.github.io/Practicas_Integradora_230389/Practica07/artifacts/despliegue.archify.html)
+[**Abrir la infografía en GitHub Pages →**](https://fariasdgs.github.io/Practicas_Integradora_230389/Practica07/) · [Mapa Archify](https://fariasdgs.github.io/Practicas_Integradora_230389/Practica07/artifacts/despliegue.archify.html)
 
-[![Canvas de publicación de Flutter a Google Play, con el mapa de Archify integrado](artifacts/pagina.light.png)](https://fariasdgs.github.io/Practicas_Integradora_230389/Practica07/)
+[![Infografía de Flutter a Google Play, con el mapa de Archify integrado](artifacts/pagina.light.png)](https://fariasdgs.github.io/Practicas_Integradora_230389/Practica07/)
 
-Capturas: [tema oscuro](artifacts/pagina.dark.png) · [detalle de un bloque](artifacts/pagina.detail.png) · [móvil](artifacts/pagina.mobile.png)
+Capturas: [tema oscuro](artifacts/pagina.dark.png) · [móvil](artifacts/pagina.mobile.png)
 
 ## Proceso
 
@@ -22,7 +22,7 @@ Capturas: [tema oscuro](artifacts/pagina.dark.png) · [detalle de un bloque](art
 
 | Archivo | Contenido |
 | --- | --- |
-| [index.html](index.html) | Canvas interactivo de 9 bloques con checklist, comandos copiables y el mapa Archify integrado |
+| [index.html](index.html) | Infografía vertical: fases, pasos con esquemas, comandos copiables y el mapa Archify integrado |
 | [VALIDACION.md](VALIDACION.md) | Resultados y huellas de los artefactos |
 | [JSON Archify](artifacts/despliegue.archify.json) | Especificación del flujo (`workflow` v2, `showcase`) |
 | [Mapa Archify](artifacts/despliegue.archify.html) | HTML generado por `deliver` |

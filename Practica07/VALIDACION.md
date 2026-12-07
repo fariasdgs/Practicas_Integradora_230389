@@ -20,13 +20,14 @@ browser_evidence: passed
 visual_review: passed
 ```
 
-## Página del canvas
+## Página (infografía)
 
 - `index.html` es autocontenida (HTML, CSS y JS propios) y carga el mapa desde `artifacts/despliegue.archify.html` con una ruta relativa, válida en GitHub Pages.
-- Revisada con Chrome headless en tema claro, tema oscuro, diálogo de detalle y móvil de 390 px (iframe). Sin errores de consola. Capturas en `artifacts/pagina.*.png`.
-- Se corrigieron dos fallos detectados en la primera revisión: panel lateral recortado y fuentes encimadas sobre el código en el diálogo.
-- Accesibilidad: botones nativos, `<dialog>` con Escape, foco devuelto a la tarjeta, flechas ← → para cambiar de bloque, `aria-pressed` en el tema y `prefers-reduced-motion`.
-- El avance del checklist se guarda en `localStorage` del navegador.
+- Estructura: portada con recorrido y cifras clave, tres fases con nueve pasos, esquemas propios (anatomía de la versión, cadena de firma, tamaños de la ficha, canales de prueba, aprobada/rechazada, ciclo de actualización) y el mapa de Archify.
+- Revisada con Chrome headless en tema claro, tema oscuro y móvil (500 px). Capturas en `artifacts/pagina.*.png`.
+- Corregido en revisión: tarjetas de cifras recortadas por la portada y espacio vacío bajo el mapa.
+- Accesibilidad: jerarquía de títulos, esquemas con `role="img"` y texto alternativo, botones nativos, foco visible, `aria-pressed` en el tema, `prefers-reduced-motion` y diseño para impresión.
+- No se probó el botón Copiar ni la pantalla completa con clics reales.
 
 ## Contenido de la guía
 
