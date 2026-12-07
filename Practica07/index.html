@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Práctica 07: cómo publicar una app de Flutter en Google Play Store, con mapa del proceso en Archify.">
+<title>Práctica 07 · Flutter a Google Play Store</title>
+<style>
+:root{--bg:#f4f5f2;--paper:#fff;--ink:#202d28;--muted:#586760;--line:#d7dfd9;--accent:#246b4b;--code:#eef2ee}
+@media(prefers-color-scheme:dark){:root{--bg:#101b16;--paper:#19271f;--ink:#ecf3ed;--muted:#b2c4b7;--line:#395144;--accent:#9bd6b4;--code:#0f1a14}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:auto;padding:28px 20px 48px}a{color:var(--accent)}
+h1{margin:0 0 4px;font-size:1.9rem}h2{margin:0 0 8px;font-size:1.2rem}.sub{color:var(--muted);margin:0 0 22px}
+section,.map{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 16px}
+.map{padding:10px}iframe{width:100%;height:560px;border:0;border-radius:8px;display:block}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,Menlo,monospace}
+p code,li code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+.warn{border-left:4px solid #c2410c;padding-left:12px;color:var(--muted)}li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Práctica 07 · Flutter a Google Play Store</h1>
+<p class="sub">De un proyecto Flutter a una app publicada: firma, bundle, pruebas y revisión.</p>
+
+<div class="map">
+<iframe src="artifacts/despliegue.archify.html" title="Mapa Archify del despliegue de Flutter a Google Play"></iframe>
+<p class="sub" style="margin:8px 6px 2px"><a href="artifacts/despliegue.archify.html">Abrir el mapa en pantalla completa</a></p>
+</div>
+
+<section>
+<h2>1 · Cuenta de desarrollador</h2>
+<ul>
+<li>Crea la cuenta en <a href="https://play.google.com/console">Google Play Console</a>: pago único de registro y verificación de identidad.</li>
+<li>Las cuentas personales creadas después del 13 de noviembre de 2023 deben correr una <strong>prueba cerrada con al menos 12 testers durante 14 días seguidos</strong> antes de pedir acceso a producción. Las cuentas de organización no tienen este requisito.</li>
+</ul>
+</section>
+
+<section>
+<h2>2 · Preparar la app</h2>
+<ul>
+<li>Cambia el identificador único <code>applicationId</code> (no uses <code>com.example</code>) en <code>android/app/build.gradle.kts</code>.</li>
+<li>Define el nombre visible en <code>android:label</code> de <code>AndroidManifest.xml</code> y el icono (por ejemplo con <code>flutter_launcher_icons</code>).</li>
+<li>Versión en <code>pubspec.yaml</code>: <code>version: 1.0.0+1</code>. Lo que va tras el <code>+</code> es el <code>versionCode</code> y <strong>debe subir en cada envío</strong>.</li>
+<li>Revisa los permisos del manifiesto: pide solo los que la app usa.</li>
+</ul>
+</section>
+
+<section>
+<h2>3 · Firmar la app</h2>
+<p>Crea una llave de subida (guárdala fuera del repositorio y haz copia de seguridad):</p>
+<pre><code>keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload</code></pre>
+<p>Crea <code>android/key.properties</code> (no lo subas a Git):</p>
+<pre><code>storePassword=&lt;contraseña&gt;
+keyPassword=&lt;contraseña&gt;
+keyAlias=upload
+storeFile=/Users/&lt;usuario&gt;/upload-keystore.jks</code></pre>
+<p>En <code>android/app/build.gradle.kts</code>, antes del bloque <code>android</code>, carga el archivo y define la firma de release:</p>
+<pre><code>import java.util.Properties
+import java.io.FileInputStream
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties["keyAlias"] as String
+            keyPassword = keystoreProperties["keyPassword"] as String
+            storeFile = keystoreProperties["storeFile"]?.let { file(it) }
+            storePassword = keystoreProperties["storePassword"] as String
+        }
+    }
+    buildTypes {
+        release { signingConfig = signingConfigs.getByName("release") }
+    }
+}</code></pre>
+<p class="warn">Si pierdes la llave de subida puedes pedir un restablecimiento a Google, pero perder o filtrar <code>key.properties</code> compromete la publicación. Con <strong>Play App Signing</strong>, Google custodia la llave final de firma y tú solo firmas con la de subida.</p>
+</section>
+
+<section>
+<h2>4 · Compilar el bundle</h2>
+<pre><code>flutter clean
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols</code></pre>
+<ul>
+<li>Play pide un <strong>AAB</strong> (Android App Bundle), no un APK. Queda en <code>build/app/outputs/bundle/release/</code>.</li>
+<li>Guarda <code>build/symbols</code>: sirve para leer las trazas de errores ofuscadas.</li>
+<li>Antes de subir, prueba el modo release en un dispositivo real: <code>flutter run --release</code>.</li>
+</ul>
+</section>
+
+<section>
+<h2>5 · Crear la app y la ficha en Play Console</h2>
+<ul>
+<li><strong>Crear app</strong>: nombre, idioma, tipo (app o juego), gratis o de pago.</li>
+<li><strong>Ficha de la tienda</strong>: descripción corta y larga, icono de 512×512, gráfico de funciones de 1024×500 y capturas de pantalla.</li>
+<li><strong>Contenido de la app</strong>: política de privacidad (URL pública), anuncios, acceso a la app, clasificación de contenido, público objetivo y seguridad de los datos.</li>
+</ul>
+</section>
+
+<section>
+<h2>6 · Pruebas y producción</h2>
+<ol>
+<li><strong>Prueba interna</strong>: hasta 100 testers, disponible en minutos. Sube aquí el AAB primero.</li>
+<li><strong>Prueba cerrada</strong>: 12 testers durante 14 días si la cuenta es personal nueva.</li>
+<li><strong>Producción</strong>: crea la versión, sube el AAB, escribe las notas y envía a revisión. Puedes usar un despliegue gradual por porcentaje.</li>
+</ol>
+<p>La revisión puede tardar desde horas hasta varios días. Si la rechazan, lee el motivo en Play Console, corrige, sube <code>versionCode</code> y vuelve a enviar.</p>
+</section>
+
+<section>
+<h2>7 · Actualizar</h2>
+<p>Sube el número tras el <code>+</code> en <code>pubspec.yaml</code>, recompila el AAB y crea una versión nueva en el canal que corresponda. Monitorea fallos y ANR en <em>Android vitals</em>.</p>
+</section>
+
+<section>
+<h2>Fuentes</h2>
+<ul>
+<li><a href="https://docs.flutter.dev/deployment/android">Flutter · Build and release an Android app</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465">Play Console · Requisitos de prueba para cuentas personales nuevas</a></li>
+<li><a href="https://docs.flutter.dev/deployment/obfuscate">Flutter · Obfuscate Dart code</a></li>
+</ul>
+<p class="sub">Ejercicio académico; los requisitos de Google cambian, confirma los vigentes en Play Console.</p>
+</section>
+
+<p><a href="README.md">README</a> · <a href="../README.md">← Índice de prácticas</a></p>
+</main>
+</body>
+</html>
