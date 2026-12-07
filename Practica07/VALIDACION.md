@@ -20,6 +20,14 @@ browser_evidence: passed
 visual_review: passed
 ```
 
+## Página del canvas
+
+- `index.html` es autocontenida (HTML, CSS y JS propios) y carga el mapa desde `artifacts/despliegue.archify.html` con una ruta relativa, válida en GitHub Pages.
+- Revisada con Chrome headless en tema claro, tema oscuro, diálogo de detalle y móvil de 390 px (iframe). Sin errores de consola. Capturas en `artifacts/pagina.*.png`.
+- Se corrigieron dos fallos detectados en la primera revisión: panel lateral recortado y fuentes encimadas sobre el código en el diálogo.
+- Accesibilidad: botones nativos, `<dialog>` con Escape, foco devuelto a la tarjeta, flechas ← → para cambiar de bloque, `aria-pressed` en el tema y `prefers-reduced-motion`.
+- El avance del checklist se guarda en `localStorage` del navegador.
+
 ## Contenido de la guía
 
 Los comandos y la configuración de Gradle siguen la documentación de Flutter; el requisito de 12 testers durante 14 días sigue la ayuda de Play Console. No se publicó ninguna app real ni se probó el flujo en una cuenta de Play Console. Los requisitos de Google cambian: confirma los vigentes antes de publicar.
